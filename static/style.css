@@ -24,3 +24,31 @@ body{
     background: none;
     color: #6B7280;
 }
+.hero{
+    text-align: center;
+    margin-bottom: 50px;
+}
+.hero h1{
+    color: #2F5D50;
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+.tagline{
+    font-size: 22px;
+    color: #4B5563;
+    background: none;
+}
+.description{
+    color: #6B7280;
+    background: none;
+    margin-bottom: 30px;
+}
+button{
+    background-color: #2F5D50;
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
