@@ -14,7 +14,14 @@ body{
     width: 250px;
     padding: 20px;
     border-radius: 16px;
+    
     box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.08);
+
+    transition: all 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0px 16px 32px rgba(0, 0, 0, 0.12);
 }
 .card h2{
     margin-top: 0;
@@ -27,6 +34,9 @@ body{
 .hero{
     text-align: center;
     margin-bottom: 50px;
+
+    max-width: 700px;
+    margin: 0 auto 50px;
 }
 .hero h1{
     color: #2F5D50;
@@ -42,6 +52,7 @@ body{
     color: #6B7280;
     background: none;
     margin-bottom: 30px;
+    line-height: 1.6;
 }
 button{
     background-color: #2F5D50;
@@ -51,4 +62,10 @@ button{
     border-radius: 10px;
     font-size: 16px;
     cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+button:hover{
+    background-color: #24473d;
+    transform: translateY(-2px);
 }
