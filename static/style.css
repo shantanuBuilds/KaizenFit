@@ -1,71 +1,191 @@
 /* ===== Zen Progress Theme ===== */
 
-body{
-    background-color: #f7f8f3;
-    font-family: Inter, Arial, sans-serif;
-    margin: 40px;
+/* ===== Global ===== */
+
+body {
+    font-family: Arial, sans-serif;
+    color: #2f4f46;
+    background-color: #f8faf9;
 }
-.container{
+
+
+/* ===== Navigation ===== */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background-color: white;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.nav-links {
+    display: flex;
+    gap: 24px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #2d3748;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #4caf50;
+}
+
+
+/* ===== Home ===== */
+
+.hero {
+    text-align: center;
+    padding: 70px 20px 40px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.tagline {
+    font-size: 24px;
+    color: #4a5568;
+    margin-bottom: 16px;
+}
+
+.description {
+    font-size: 17px;
+    color: #718096;
+    margin-bottom: 28px;
+}
+
+.container {
     display: flex;
     gap: 20px;
+    justify-content: center;
 }
-.card{
-    background-color: #F5F7F2;
-    width: 250px;
-    padding: 20px;
-    border-radius: 16px;
-    
-    box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.08);
 
-    transition: all 0.3s ease;
+
+/* ===== Cards ===== */
+
+.card {
+    background-color: white;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(45, 55, 72, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
+
 .card:hover {
     transform: translateY(-4px);
     box-shadow: 0px 16px 32px rgba(0, 0, 0, 0.12);
 }
-.card h2{
+
+.card h2 {
     margin-top: 0;
-    color: #2F5D50;
+    margin-bottom: 16px;
+    font-size: 24px;
 }
+
 .card p {
-    background: none;
-    color: #6B7280;
-}
-.hero{
-    text-align: center;
-    margin-bottom: 50px;
-
-    max-width: 700px;
-    margin: 0 auto 50px;
-}
-.hero h1{
-    color: #2F5D50;
-    font-size: 48px;
-    margin-bottom: 10px;
-}
-.tagline{
-    font-size: 22px;
-    color: #4B5563;
-    background: none;
-}
-.description{
-    color: #6B7280;
-    background: none;
-    margin-bottom: 30px;
-    line-height: 1.6;
-}
-button{
-    background-color: #2F5D50;
-    color: white;
-    border: none;
-    padding: 12px 28px;
-    border-radius: 10px;
+    margin: 0;
     font-size: 16px;
-    cursor: pointer;
-
-    transition: all 0.3s ease;
+    color: #718096;
 }
-button:hover{
+
+
+/* ===== Button ===== */
+
+button {
+    padding: 12px 28px;
+    border: none;
+    border-radius: 8px;
+    background-color: #2f6658;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+button:hover {
     background-color: #24473d;
     transform: translateY(-2px);
+}
+
+
+/* ===== Dashboard ===== */
+
+.dashboard-header {
+    margin-bottom: 40px;
+}
+
+.dashboard-cards {
+    display: flex;
+    gap: 25px;
+}
+
+.dashboard-cards .card {
+    flex: 1;
+}
+
+/* ===== Responsive Design ===== */
+
+@media (max-width: 768px) {
+
+    /* Navigation */
+    nav {
+        padding: 16px 20px;
+    }
+
+    .nav-links {
+        gap: 16px;
+    }
+
+    /* Hero Section */
+    .hero {
+        padding: 50px 20px 30px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .tagline {
+        font-size: 21px;
+    }
+
+    .description {
+        font-size: 16px;
+    }
+
+    /* Home Page Cards */
+    .container {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .container .card {
+        width: 100%;
+        max-width: 360px;
+        box-sizing: border-box;
+    }
+
+    /* Dashboard */
+    .dashboard-container {
+        width: auto;
+        margin: 30px 20px 0;
+    }
+
+    .dashboard-cards {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .dashboard-cards .card {
+        width: 100%;
+        box-sizing: border-box;
+    }
 }
