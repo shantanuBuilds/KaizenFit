@@ -31,8 +31,10 @@ nav a {
     font-weight: bold;
 }
 
-nav a:hover {
-    color: #4caf50;
+nav a.active {
+    color: #2f6658;
+    border-bottom: 2px solid #2f6658;
+    padding-bottom: 6px;
 }
 
 
@@ -130,6 +132,22 @@ button:hover {
     flex: 1;
 }
 
+/* ===== Dashboard Header ===== */
+
+.dashboard-header h1 {
+    margin-bottom: 8px;
+}
+
+.dashboard-header p {
+    margin: 4px 0;
+    color: #718096;
+}
+
+.dashboard-header p:first-of-type {
+    font-size: 18px;
+    color: #4a5568;
+}
+
 /* ===== Responsive Design ===== */
 
 @media (max-width: 768px) {
@@ -188,4 +206,256 @@ button:hover {
         width: 100%;
         box-sizing: border-box;
     }
+}
+
+/* ===== Streak Card ===== */
+
+.streak-card {
+    margin-top: 30px;
+    padding: 24px;
+    background-color: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(45, 55, 72, 0.08);
+}
+
+.streak-card h2 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 22px;
+}
+
+.streak-card p {
+    margin: 0 0 8px;
+    color: #718096;
+}
+
+.streak-card span {
+    color: #2f6658;
+    font-weight: bold;
+}
+
+
+.weekly-progress {
+    margin-top: 24px;
+    padding: 24px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.weekly-progress h2 {
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+.weekly-progress p {
+    margin-top: 0;
+    color: #718096;
+}
+
+.week-days {
+    display: flex;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.day {
+    flex: 1;
+    padding: 16px;
+    text-align: center;
+    border-radius: 12px;
+    background-color: #f8faf9;
+}
+
+.day span {
+    display: block;
+    margin-bottom: 8px;
+    color: #718096;
+}
+
+.day strong {
+    font-size: 24px;
+    color: #718096;
+}
+
+.day.completed strong {
+    color: #2f6658;
+}
+
+/* ===== Progress Bar ===== */
+
+.current-goal {
+    margin-top: 24px;
+    padding: 24px;
+    background-color: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.current-goal h2 {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.current-goal h3 {
+    margin-bottom: 8px;
+    font-size: 22px;
+}
+
+.current-goal p {
+    color: #718096;
+}
+
+.goal-progress {
+    width: 100%;
+    height: 12px;
+    margin-top: 20px;
+    background-color: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.goal-progress-bar {
+    width: 75%;
+    height: 100%;
+    background-color: #2f6658;
+    border-radius: 20px;
+}
+
+.goal-details {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    color: #718096;
+}
+
+.goal-details strong {
+    color: #2f6658;
+}
+
+.goal-message {
+    margin-bottom: 0;
+    font-weight: bold;
+    color: #2f6658 !important;
+}
+
+/* ===== Weekly Progress ===== */
+
+.weekly-progress {
+    margin-top: 28px;
+    padding: 28px;
+    background-color: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(45, 55, 72, 0.08);
+}
+
+.weekly-progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.weekly-progress-header h2 {
+    margin: 0 0 8px;
+    color: #2f4f46;
+    font-size: 24px;
+}
+
+.weekly-progress-header p {
+    margin: 0;
+    color: #718096;
+    font-size: 16px;
+}
+
+.weekly-score {
+    text-align: right;
+}
+
+.weekly-score {
+    text-align: right;
+    min-width: 80px;
+}
+
+.weekly-score strong {
+    display: block;
+    color: #2f6658;
+    font-size: 28px;
+    line-height: 1;
+}
+
+.weekly-score span {
+    display: block;
+    margin-top: 6px;
+    color: #718096;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.weekly-days {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.day {
+    flex: 1;
+    text-align: center;
+}
+
+.day span {
+    display: block;
+    margin-bottom: 10px;
+    color: #718096;
+    font-size: 14px;
+}
+
+.day strong {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    margin: 0 auto;
+    border-radius: 50%;
+    border: 1px solid #d9e2de;
+    color: #9aa7a2;
+    font-size: 18px;
+}
+
+.day.completed strong {
+    background-color: #edf5f1;
+    border-color: #b8d6cb;
+    color: #2f6658;
+    font-weight: bold;
+}
+
+.weekly-progress-bar {
+    width: 100%;
+    height: 8px;
+    margin-top: 28px;
+    overflow: hidden;
+    border-radius: 10px;
+    background-color: #e8eeeb;
+}
+
+.weekly-progress-fill {
+    width: 71%;
+    height: 100%;
+    border-radius: 10px;
+    background-color: #2f6658;
+}
+
+.weekly-progress-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+    color: #718096;
+    font-size: 14px;
+}
+
+.weekly-progress-footer strong {
+    color: #2f6658;
 }
