@@ -2,6 +2,8 @@
 
 {% block content %}
 
+<!-- Dashboard header -->
+
 <div class="dashboard-header">
     <h1>Dashboard</h1>
 
@@ -10,17 +12,29 @@
     <p>Here's your progress today.</p>
 </div>
 
+<!-- Weight / Workout / Calories cards -->
+
 <div class="dashboard-cards">
 
     <div class="card">
         <h2>⚖️ Weight</h2>
-        <p>72.5 Kg</p>
+
+        <p>{{ current_weight }} Kg</p>
+
+        <button type="button" id="open-weight-modal" class="card-action">
+            Log Weight
+        </button>
     </div>
 
     <div class="card">
         <h2>🏋️ Workout</h2>
-        <p>Chest & Triceps</p>
-    </div>
+        
+        <p>{{ current_workout }}</p>
+
+        <button type="button" id="open-workout-modal" class="card-action">
+            Log Workout
+        </button>
+</div>
 
     <div class="card">
         <h2>🔥 Calories</h2>
@@ -28,6 +42,8 @@
     </div> 
 
 </div>
+
+<!-- 7 Day Streak -->
 
     <div class="streak-card">
         <h2>🔥 7 Day Streak</h2>
@@ -85,7 +101,9 @@
         </div>
     </div>
 
-    <div class="weekly-progress-bar">
+<!-- Weekly Progress -->
+    
+<div class="weekly-progress-bar">
         <div class="weekly-progress-fill"></div>
     </div>
 
@@ -94,6 +112,8 @@
         <strong>71%</strong>
     </div>
 </section>
+
+<!-- Current Goal -->
 
 <div class="current-goal">
         <h2>🎯 Current Goal</h2>
@@ -111,6 +131,108 @@
         </div>
 
         <p class="goal-message">Keep going! 🌱</p>
+    </div>
+
+</div>
+
+<!-- Log Weight Modal -->
+
+<div id="weight-modal" class="modal">
+
+    <div class="modal-content">
+
+        <button type="button" id="close-weight-modal" class="modal-close">
+            ×
+        </button>
+
+        <h2>Log Your Weight</h2>
+
+        <p>Enter your current weight below.</p>
+
+        <form method="POST" action="{{ url_for('log_weight') }}">
+
+            <label for="weight">Weight (Kg)</label>
+
+            <input
+                type="number"
+                id="weight"
+                name="weight"
+                step="0.1"
+                min="1"
+                max="500"
+                value="{{ current_weight }}"
+                required
+            >
+
+            <div class="modal-actions">
+                <button type="button" id="cancel-weight-modal">
+                    Cancel
+                </button>
+
+                <button type="submit">
+                    Save Weight
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- Workout Modal -->
+<div id="workout-modal" class="modal">
+
+    <div class="modal-content">
+
+        <button type="button" id="close-workout-modal" class="modal-close">
+            ×
+        </button>
+
+        <h2>Log Your Workout</h2>
+
+        <p>Tell us what you worked on today.</p>
+
+        <form method="POST" action="{{ url_for('log_workout') }}">
+
+            <label for="workout">Workout</label>
+
+            <select name="workout" class="workout-select" required>
+                <option value="">Select workout</option>
+                <option value="Chest & Triceps">Chest & Triceps</option>
+                <option value="Back & Biceps">Back & Biceps</option>
+                <option value="Legs">Legs</option>
+                <option value="Shoulders">Shoulders</option>
+                <option value="Full Body">Full Body</option>
+                <option value="Rest Day">Rest Day</option>
+            </select>
+
+            <label for="duration">Duration (minutes)</label>
+
+            <input
+                type="number"
+                id="duration"
+                name="duration"
+                min="1"
+                max="300"
+                placeholder="60"
+                required
+            >
+
+            <div class="modal-actions">
+
+                <button type="button" id="cancel-workout-modal">
+                    Cancel
+                </button>
+
+                <button type="submit">
+                    Save Workout
+                </button>
+
+            </div>
+
+        </form>
+
     </div>
 
 </div>
